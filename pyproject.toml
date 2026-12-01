@@ -3,7 +3,7 @@ build-backend = "uv_build"
 requires = ["uv_build>=0.9.0,<0.14.0"]
 
 [dependency-groups]
-dev = ["mutmut>=3.3,<=4.0", "pytest-html>=4.1,<=5.0", "ruff>=0.15,<=0.17.3"]
+dev = ["mutmut>=3.3,<=4.0", "pytest-html>=4.1,<=5.0", "ruff>=0.15,<=0.17.5"]
 doc = [
     "sphinx-autodoc-typehints>=3.2,<=4.0",
     "sphinx>=9.0,<=10.0",
@@ -13,7 +13,7 @@ doc = [
 test = [
     "hypothesis>=6.140,<=7.0",
     "pytest-cov>=7.0,<=8.0",
-    "pytest-randomly>=4.0,<=5.0",
+    "pytest-randomly>=4.0,<=5.1.0",
     "pytest>=9.0,<=10.0",
 ]
 
@@ -107,7 +107,7 @@ extend-select = [
     "DOC",    # pydoclint
     "DTZ",    # flake8-datetimez
     "E",      # pycodestyle
-    "ERA001", # eradicate
+    "commented-out-code", # eradicate
     "EXE",    # flake8-executable
     "FBT",    # flake8-boolean-trap
     "FIX",    # flake8-fixme
@@ -128,7 +128,7 @@ extend-select = [
     "YTT",    # flake8-2020
 ]
 ignore = [
-    "TC006", # Allow unquoted cast() types where possible
+    "runtime-cast-value", # Allow unquoted cast() types where possible
 ]
 preview = true
 
@@ -140,7 +140,7 @@ notice-rgx = "Copyright © 20\\d{2}(-20\\d{2})? {2}"
 suppress-dummy-args = true
 
 [tool.ruff.lint.per-file-ignores]
-"tests/*" = ["ANN201", "S101"] # Tests don't require return types
+"tests/*" = ["missing-return-type-public-function", "assert"] # Tests don't require return types
 
 [tool.ruff.lint.mccabe]
 max-complexity = 6

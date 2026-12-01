@@ -326,5 +326,5 @@ class Isbn13(Isbn):
         Raises:
             ValueError: When ISBN-13 isn't a Bookland "978" ISBN
 
-        """  # NoQA: DOC502
+        """  # ruff: ignore[docstring-extraneous-exception]
         return convert(self.isbn)

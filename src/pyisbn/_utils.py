@@ -22,7 +22,7 @@ from ._exceptions import IsbnError
 from ._types import TIsbn
 
 
-def isbn_cleanse(isbn: TIsbn, *, checksum: bool = True) -> str:  # NoQA: C901, PLR0912
+def isbn_cleanse(isbn: TIsbn, *, checksum: bool = True) -> str:  # ruff: ignore[complex-structure, too-many-branches]
     """Check ISBN is a string, and passes basic sanity checks.
 
     Args:

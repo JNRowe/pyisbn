@@ -22,7 +22,7 @@ import pathlib
 import sys
 from contextlib import suppress
 from importlib.metadata import version
-from subprocess import PIPE, CalledProcessError, run  # NoQA: S404
+from subprocess import PIPE, CalledProcessError, run  # ruff: ignore[suspicious-subprocess-import]
 
 root_dir = pathlib.Path(__file__).parent.parent
 sys.path.insert(0, root_dir.as_posix())
@@ -56,7 +56,7 @@ extensions.append("sphinx.ext.duration")
 # general case and we don't have the granularity to describe this in a
 # clean way
 try:
-    from sphinxcontrib import spelling  # NOQA: F401
+    from sphinxcontrib import spelling  # ruff: ignore[unused-import]
 except ImportError:
     pass
 else:
@@ -68,7 +68,7 @@ nitpicky = True
 
 project = "pyisbn"
 author = "James Rowe"
-copyright = f"2007-2022  {author}"  # NoQA: A001
+copyright = f"2007-2022  {author}"  # ruff: ignore[builtin-variable-shadowing]
 
 release = version("pyisbn")
 version = release.rsplit(".", 1)[0]
@@ -89,7 +89,7 @@ html_theme = "sphinx_rtd_theme"
 
 with suppress(CalledProcessError):
     proc = run(
-        ["git", "log", "--pretty=format:%ad [%h]", "--date=short", "-n1"],  # NoQA: S607
+        ["git", "log", "--pretty=format:%ad [%h]", "--date=short", "-n1"],  # ruff: ignore[start-process-with-partial-path]
         check=False,
         stdout=PIPE,
     )
