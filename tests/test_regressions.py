@@ -20,7 +20,7 @@
 import pytest
 
 from pyisbn import IsbnError
-from pyisbn._utils import isbn_cleanse  # NoQA: PLC2701
+from pyisbn._utils import isbn_cleanse  # ruff: ignore[import-private-name]
 
 
 # NOTE: Depending on your typeface and editor you may notice that the following
@@ -29,7 +29,7 @@ from pyisbn._utils import isbn_cleanse  # NoQA: PLC2701
     "isbn",
     [
         "978-1-84724-253-2",
-        "978–1–84724–253–2",  # NoQA: RUF001
+        "978–1–84724–253–2",  # ruff: ignore[ambiguous-unicode-character-string]
         "978―0199564095",
     ],
 )

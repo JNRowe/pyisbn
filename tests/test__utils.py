@@ -22,7 +22,7 @@ from hypothesis import given
 from hypothesis.strategies import sampled_from
 
 from pyisbn import IsbnError
-from pyisbn._utils import isbn_cleanse  # NoQA: PLC2701
+from pyisbn._utils import isbn_cleanse  # ruff: ignore[import-private-name]
 from tests.data import TEST_ISBNS
 
 
@@ -47,7 +47,7 @@ def test__isbn_cleanse_isbn(isbn: str):
 @pytest.mark.parametrize(
     "isbn",
     [
-        "978–1–84724–253–2",  # NoQA: RUF001
+        "978–1–84724–253–2",  # ruff: ignore[ambiguous-unicode-character-string]
         "978—0—385—08695—0",
         "978―0199564095",
     ],
@@ -62,7 +62,7 @@ def test__isbn_cleanse_unicode_dash(isbn: str):
 @pytest.mark.parametrize(
     "isbn",
     [
-        "978–1–84724–253–2",  # NoQA: RUF001
+        "978–1–84724–253–2",  # ruff: ignore[ambiguous-unicode-character-string]
         "978-0-385-08695-0",
     ],
 )
@@ -88,7 +88,7 @@ def test__isbn_cleanse_invalid_type():
     ],
 )
 def test__isbn_cleanse_invalid_length(
-    checksum: bool,  # NoQA: FBT001
+    checksum: bool,  # ruff: ignore[boolean-type-hint-positional-argument]
     message: str,
 ):
     """Test cleansing an invalid length."""

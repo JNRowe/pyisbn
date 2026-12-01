@@ -24,7 +24,7 @@ from importlib.metadata import metadata
 from typing import cast
 
 from pyisbn import Isbn
-from pyisbn._constants import URL_MAP  # NoQA: PLC2701
+from pyisbn._constants import URL_MAP  # ruff: ignore[import-private-name]
 from pyisbn._types import TIsbn
 
 DISTRIBUTION = metadata("pyisbn")

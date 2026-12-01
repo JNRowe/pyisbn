@@ -20,7 +20,7 @@
 import json
 import pathlib
 
-from pyisbn import _constants  # NoQA: PLC2701
+from pyisbn import _constants  # ruff: ignore[import-private-name]
 
 _DATA = pathlib.Path("tests/books.json").read_text(encoding="utf-8")
 TEST_BOOKS: dict[str, str] = json.loads(_DATA)
