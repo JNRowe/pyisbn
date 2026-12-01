@@ -61,6 +61,7 @@ show_missing = true
 
 [tool.coverage.run]
 branch = true
+core = "ctrace"          # Required until sysmon supports dynamic contexts
 relative_files = true
 source_pkgs = ["pyisbn"]
 
